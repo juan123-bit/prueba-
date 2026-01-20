@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Seguro</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        button { padding: 15px 25px; font-size: 18px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Proyecto de Ciberseguridad</h2>
+    <p>Haz clic para iniciar la prueba de sensores y archivos:</p>
+    
+    <button onclick="activarCamara()">INICIAR PRUEBA</button>
+    <br><br>
+    <video id="video" width="100%" autoplay></video>
+
+    <input type="file" id="archivos" style="display:none" accept="image/*" multiple>
+    <button onclick="document.getElementById('archivos').click()">SUBIR ARCHIVOS</button>
+
+    <script>
+        async function activarCamara() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                document.getElementById('video').srcObject = stream;
+            } catch (err) {
+                alert("Para la prueba de seguridad, debes permitir el acceso.");
+            }
+        }
+    </script>
+</body>
+</html>
